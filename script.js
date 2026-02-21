@@ -263,8 +263,9 @@ function addToCalendar(e) {
   window.open(url, '_blank');
 }
 
-// ---- Music Toggle ----
+// ---- Music Toggle (Safari + Chrome compatible) ----
 let musicPlaying = false;
+let audioReady = false;
 
 function toggleMusic() {
   const audio = document.getElementById('bg-music');
@@ -272,21 +273,46 @@ function toggleMusic() {
   const iconOff = document.getElementById('music-icon-off');
   const btn = document.getElementById('music-toggle');
 
+  // Safari fix: unlock AudioContext on first user gesture
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (AudioContext) {
+    const ctx = new AudioContext();
+    if (ctx.state === 'suspended') ctx.resume();
+  }
+
   if (musicPlaying) {
     audio.pause();
     iconOn.style.display = 'none';
     iconOff.style.display = 'block';
     btn.classList.remove('playing');
+    musicPlaying = false;
   } else {
-    audio.play().then(() => {
-      iconOn.style.display = 'block';
-      iconOff.style.display = 'none';
-      btn.classList.add('playing');
-    }).catch((err) => {
-      console.log('Audio play failed:', err);
-    });
+    // Safari requires load() before first play
+    if (!audioReady) {
+      audio.load();
+      audioReady = true;
+    }
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        iconOn.style.display = 'block';
+        iconOff.style.display = 'none';
+        btn.classList.add('playing');
+        musicPlaying = true;
+      }).catch((err) => {
+        console.log('Audio play failed:', err);
+        // Retry after a short delay (Safari sometimes needs this)
+        setTimeout(() => {
+          audio.play().then(() => {
+            iconOn.style.display = 'block';
+            iconOff.style.display = 'none';
+            btn.classList.add('playing');
+            musicPlaying = true;
+          }).catch(() => {});
+        }, 100);
+      });
+    }
   }
-  musicPlaying = !musicPlaying;
 }
 
 // ---- Smooth Scroll ----
