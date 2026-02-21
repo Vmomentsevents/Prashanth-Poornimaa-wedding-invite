@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alagar & Harsha's Wedding</title>
+    <meta
+      name="description"
+      content="You are cordially invited to celebrate the wedding of Alagar & Harsha on February 22, 2026."
+    />
+    <meta property="og:title" content="Alagar & Harsha's Wedding" />
+    <meta
+      property="og:description"
+      content="We invite you to celebrate our wedding."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- ============ HERO SECTION ============ -->
+    <section id="hero" class="hero-section">
+      <div class="hero-overlay"></div>
+      <canvas id="hero-canvas"></canvas>
+      <div class="hero-content">
+        <p class="hero-subtitle fade-in">We are getting married</p>
+        <div class="hero-names fade-in delay-1">
+          <h1 class="groom-name">Alagar</h1>
+          <span class="ampersand">&</span>
+          <h1 class="bride-name">Harsha</h1>
+        </div>
+        <div class="hero-date fade-in delay-2">
+          <div class="date-line"></div>
+          <p>22 · 02 · 2026</p>
+          <div class="date-line"></div>
+        </div>
+        <div class="scroll-indicator fade-in delay-3">
+          <span>Scroll Down</span>
+          <div class="scroll-arrow">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 5v14M19 12l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COUNTDOWN SECTION ============ -->
+    <section id="countdown" class="countdown-section">
+      <div class="section-ornament">✦</div>
+      <h2 class="section-title serif-font">Counting Down to Our Big Day</h2>
+      <div class="countdown-timer" id="countdown-timer">
+        <div class="countdown-item">
+          <span class="countdown-number" id="days">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="hours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="minutes">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="seconds">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INVITATION MESSAGE ============ -->
+    <section id="invitation" class="invitation-section">
+      <div class="invitation-card scroll-reveal">
+        <div class="invitation-border">
+          <div class="corner-ornament top-left">❧</div>
+          <div class="corner-ornament top-right">❧</div>
+          <p class="invitation-text serif-font">
+            "We're starting our biggest adventure yet and we want you right
+            there with us. Come celebrate love, laughter, and happily ever
+            after!"
+          </p>
+          <div class="corner-ornament bottom-left">❧</div>
+          <div class="corner-ornament bottom-right">❧</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COUPLE SECTION ============ -->
+    <section id="couple" class="couple-section">
+      <div class="section-ornament">✦</div>
+      <h2 class="section-title serif-font">The Happy Couple</h2>
+      <div class="couple-content scroll-reveal">
+        <div class="couple-photo-frame">
+          <div class="photo-placeholder" id="couple-photo">
+            <div class="photo-initials">A & H</div>
+            <p class="photo-note">Our Photo Coming Soon</p>
+          </div>
+          <div class="photo-frame-border"></div>
+        </div>
+        <h3 class="couple-names handwriting-font">Alagar & Harsha</h3>
+      </div>
+    </section>
+
+    <!-- ============ CELEBRATIONS SECTION ============ -->
+    <section id="celebrations" class="celebrations-section">
+      <div class="thoranam-decoration">
+        <svg viewBox="0 0 800 60" class="thoranam-svg">
+          <path
+            d="M0,30 Q100,0 200,30 Q300,60 400,30 Q500,0 600,30 Q700,60 800,30"
+            fill="none"
+            stroke="#B8860B"
+            stroke-width="2"
+          />
+          <path
+            d="M0,35 Q100,5 200,35 Q300,65 400,35 Q500,5 600,35 Q700,65 800,35"
+            fill="none"
+            stroke="#DAA520"
+            stroke-width="1.5"
+          />
+        </svg>
+      </div>
+      <div class="section-ornament">✦</div>
+      <h2 class="section-title serif-font">The Celebrations</h2>
+      <div class="events-container">
+        <div class="event-card scroll-reveal">
+          <div class="event-icon">🪔</div>
+          <h3 class="event-name serif-font">Wedding Muhurtham</h3>
+          <div class="event-divider"></div>
+          <p class="event-date">Sunday, 22nd February 2026</p>
+          <p class="event-time">7:30 AM Onwards</p>
+          <a href="#" class="add-to-calendar" onclick="addToCalendar(event)">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Add to Calendar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VENUE SECTION ============ -->
+    <section id="venue" class="venue-section">
+      <div class="section-ornament">✦</div>
+      <h2 class="section-title serif-font">Venue</h2>
+      <div class="venue-content scroll-reveal">
+        <div class="venue-icon">
+          <svg
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#B8860B"
+            stroke-width="1.5"
+          >
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <h3 class="venue-name serif-font">Durai Appa Nadar Mahal</h3>
+        <p class="venue-address">Theni, Tamil Nadu</p>
+        <a
+          href="https://share.google/WRTnaqMPDaAKE8UnD"
+          target="_blank"
+          rel="noopener"
+          class="venue-navigate-btn"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+          </svg>
+          Navigate to Venue
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ RSVP SECTION ============ -->
+    <section id="rsvp" class="rsvp-section">
+      <div class="rsvp-content scroll-reveal">
+        <h2 class="section-title serif-font" style="color: #fff8e7">
+          Join the Celebration
+        </h2>
+        <p class="rsvp-subtitle">We would be honored by your presence</p>
+        <button class="rsvp-btn" onclick="openRSVP()">
+          <span>RSVP Now</span>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M22 2L11 13"></path>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer-section">
+      <div class="footer-pattern-top"></div>
+      <div class="footer-content">
+        <p class="footer-text handwriting-font">
+          We can't wait to see you there!
+        </p>
+        <div class="footer-names serif-font">Alagar & Harsha</div>
+        <div class="footer-date">22 · 02 · 2026</div>
+      </div>
+    </footer>
+
+    <!-- ============ RSVP MODAL ============ -->
+    <div class="modal-overlay" id="rsvp-modal">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeRSVP()">&times;</button>
+        <h3 class="modal-title handwriting-font">Kindly Respond</h3>
+        <form id="rsvp-form" onsubmit="submitRSVP(event)">
+          <div class="form-group">
+            <label for="guest-name">Full Name</label>
+            <input
+              type="text"
+              id="guest-name"
+              name="name"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="guest-count">Number of Guests</label>
+            <select id="guest-count" name="guests" required>
+              <option value="">Select</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="guest-message">Personal Message</label>
+            <textarea
+              id="guest-message"
+              name="message"
+              placeholder="Write a message for the couple..."
+              rows="3"
+            ></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            <span>Send Response</span>
+          </button>
+        </form>
+        <div class="rsvp-success" id="rsvp-success" style="display: none">
+          <div class="success-icon">🎉</div>
+          <h4>Thank You!</h4>
+          <p>
+            Your response has been recorded. We look forward to celebrating with
+            you!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FLOATING MUSIC BUTTON ============ -->
+    <button
+      class="music-toggle"
+      id="music-toggle"
+      onclick="toggleMusic()"
+      aria-label="Toggle music"
+    >
+      <svg
+        id="music-icon-on"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        style="display: none"
+      >
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <svg
+        id="music-icon-off"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+        <line x1="1" y1="1" x2="23" y2="23" stroke-width="2.5"></line>
+      </svg>
+    </button>
+
+    <audio id="bg-music" loop>
+      <!-- Music file to be added later -->
+    </audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
