@@ -1,5 +1,5 @@
 /* ============================================
-   ALAGAR & HARSHA WEDDING - JAVASCRIPT
+   ALAGAR & HARSHA WEDDING - BEACH THEME JS
    ============================================ */
 
 // ---- Countdown Timer ----
@@ -33,81 +33,155 @@ function initCountdown() {
   setInterval(updateCountdown, 1000);
 }
 
-// ---- Hero Canvas Animation (Floating Gold Particles) ----
+// ---- Hero Canvas Animation (Ocean Bubbles + Sparkles) ----
 function initHeroCanvas() {
   const canvas = document.getElementById('hero-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
   let width, height;
-  const particles = [];
-  const particleCount = 60;
+  const bubbles = [];
+  const sparkles = [];
+  const bubbleCount = 35;
+  const sparkleCount = 25;
 
   function resize() {
     width = canvas.width = canvas.offsetWidth;
     height = canvas.height = canvas.offsetHeight;
   }
 
-  class Particle {
+  // --- Floating Bubbles ---
+  class Bubble {
     constructor() {
       this.reset();
     }
 
     reset() {
       this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.size = Math.random() * 3 + 0.5;
-      this.speedX = (Math.random() - 0.5) * 0.5;
-      this.speedY = (Math.random() - 0.5) * 0.3 - 0.2;
-      this.opacity = Math.random() * 0.5 + 0.1;
-      this.fadeSpeed = Math.random() * 0.005 + 0.002;
-      this.growing = Math.random() > 0.5;
+      this.y = height + Math.random() * 100;
+      this.size = Math.random() * 8 + 3;
+      this.speedY = -(Math.random() * 0.8 + 0.3);
+      this.speedX = (Math.random() - 0.5) * 0.4;
+      this.opacity = Math.random() * 0.25 + 0.05;
+      this.wobble = Math.random() * Math.PI * 2;
+      this.wobbleSpeed = Math.random() * 0.02 + 0.01;
     }
 
     update() {
-      this.x += this.speedX;
       this.y += this.speedY;
+      this.wobble += this.wobbleSpeed;
+      this.x += Math.sin(this.wobble) * 0.5 + this.speedX;
 
-      if (this.growing) {
-        this.opacity += this.fadeSpeed;
-        if (this.opacity >= 0.6) this.growing = false;
-      } else {
-        this.opacity -= this.fadeSpeed;
-        if (this.opacity <= 0.05) this.reset();
-      }
-
-      if (this.x < -10 || this.x > width + 10 || this.y < -10 || this.y > height + 10) {
-        this.reset();
-      }
+      if (this.y < -20) this.reset();
     }
 
     draw() {
+      // Bubble body
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 215, 0, ${this.opacity})`;
+      ctx.strokeStyle = `rgba(255, 255, 255, ${this.opacity * 0.8})`;
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+
+      // Bubble shine
+      ctx.beginPath();
+      ctx.arc(this.x - this.size * 0.3, this.y - this.size * 0.3, this.size * 0.25, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity * 1.2})`;
       ctx.fill();
 
       // Glow
       ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(184, 134, 11, ${this.opacity * 0.15})`;
+      ctx.arc(this.x, this.y, this.size * 2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(91, 188, 214, ${this.opacity * 0.1})`;
       ctx.fill();
+    }
+  }
+
+  // --- Twinkling Sparkles (like sea light reflections) ---
+  class Sparkle {
+    constructor() {
+      this.reset();
+    }
+
+    reset() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height * 0.7;
+      this.size = Math.random() * 2.5 + 0.5;
+      this.opacity = 0;
+      this.maxOpacity = Math.random() * 0.6 + 0.2;
+      this.fadeSpeed = Math.random() * 0.015 + 0.005;
+      this.growing = true;
+      this.life = 0;
+      this.maxLife = Math.random() * 200 + 100;
+    }
+
+    update() {
+      this.life++;
+
+      if (this.growing) {
+        this.opacity += this.fadeSpeed;
+        if (this.opacity >= this.maxOpacity) this.growing = false;
+      } else {
+        this.opacity -= this.fadeSpeed;
+        if (this.opacity <= 0) this.reset();
+      }
+
+      if (this.life > this.maxLife) {
+        this.growing = false;
+      }
+    }
+
+    draw() {
+      // Star-like sparkle
+      ctx.save();
+      ctx.translate(this.x, this.y);
+
+      // Center glow
+      ctx.beginPath();
+      ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+      ctx.fill();
+
+      // Cross sparkle
+      ctx.strokeStyle = `rgba(255, 255, 255, ${this.opacity * 0.5})`;
+      ctx.lineWidth = 0.5;
+      const len = this.size * 3;
+      ctx.beginPath();
+      ctx.moveTo(-len, 0); ctx.lineTo(len, 0);
+      ctx.moveTo(0, -len); ctx.lineTo(0, len);
+      ctx.stroke();
+
+      ctx.restore();
     }
   }
 
   function init() {
     resize();
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle());
+    for (let i = 0; i < bubbleCount; i++) {
+      const b = new Bubble();
+      b.y = Math.random() * height; // spread initial positions
+      bubbles.push(b);
+    }
+    for (let i = 0; i < sparkleCount; i++) {
+      const s = new Sparkle();
+      s.life = Math.random() * 100; // stagger start
+      sparkles.push(s);
     }
   }
 
   function animate() {
     ctx.clearRect(0, 0, width, height);
-    particles.forEach(p => {
-      p.update();
-      p.draw();
+
+    sparkles.forEach(s => {
+      s.update();
+      s.draw();
     });
+
+    bubbles.forEach(b => {
+      b.update();
+      b.draw();
+    });
+
     requestAnimationFrame(animate);
   }
 
@@ -153,7 +227,6 @@ function submitRSVP(e) {
   form.style.display = 'none';
   success.style.display = 'block';
 
-  // Reset after 3 seconds
   setTimeout(() => {
     form.reset();
     form.style.display = 'block';
@@ -172,7 +245,7 @@ function addToCalendar(e) {
   e.preventDefault();
   const title = 'Alagar & Harsha Wedding Muhurtham';
   const startDate = '20260222T020000Z'; // 7:30 AM IST = 2:00 AM UTC
-  const endDate = '20260222T063000Z';   // 12:00 PM IST = 6:30 AM UTC
+  const endDate = '20260222T063000Z';
   const location = 'Durai Appa Nadar Mahal, Theni, Tamil Nadu';
   const details = 'Wedding Muhurtham of Alagar & Harsha at Durai Appa Nadar Mahal, Theni.';
 
@@ -189,8 +262,7 @@ function toggleMusic() {
   const iconOff = document.getElementById('music-icon-off');
   const btn = document.getElementById('music-toggle');
 
-  if (!audio.src || audio.src === '') {
-    // No music file loaded yet
+  if (!audio.src || audio.src === '' || audio.src === window.location.href) {
     return;
   }
 
