@@ -272,20 +272,19 @@ function toggleMusic() {
   const iconOff = document.getElementById('music-icon-off');
   const btn = document.getElementById('music-toggle');
 
-  if (!audio.src || audio.src === '' || audio.src === window.location.href) {
-    return;
-  }
-
   if (musicPlaying) {
     audio.pause();
     iconOn.style.display = 'none';
     iconOff.style.display = 'block';
     btn.classList.remove('playing');
   } else {
-    audio.play().catch(() => {});
-    iconOn.style.display = 'block';
-    iconOff.style.display = 'none';
-    btn.classList.add('playing');
+    audio.play().then(() => {
+      iconOn.style.display = 'block';
+      iconOff.style.display = 'none';
+      btn.classList.add('playing');
+    }).catch((err) => {
+      console.log('Audio play failed:', err);
+    });
   }
   musicPlaying = !musicPlaying;
 }
