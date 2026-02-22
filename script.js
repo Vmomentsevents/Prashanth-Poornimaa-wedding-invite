@@ -99,13 +99,23 @@ document.getElementById('rsvp-modal').addEventListener('click', function(e) {
 });
 
 // ---- Add to Calendar ----
-function addToCalendar(e) {
+function addToCalendar(e, eventType) {
   e.preventDefault();
-  const title = 'Alagar & Harsha Wedding Muhurtham';
-  const startDate = '20260222T020000Z';
-  const endDate = '20260222T063000Z';
   const location = 'Durai Appa Nadar Mahal, Theni, Tamil Nadu';
-  const details = 'Wedding Muhurtham of Alagar & Harsha at Durai Appa Nadar Mahal, Theni.';
+
+  let title, startDate, endDate, details;
+
+  if (eventType === 'reception') {
+    title = 'Alagar & Harsha Wedding Reception';
+    startDate = '20260221T133000Z'; // 7:00 PM IST = 1:30 PM UTC
+    endDate = '20260221T163000Z';   // 10:00 PM IST = 4:30 PM UTC
+    details = 'Wedding Reception of Alagar & Harsha at Durai Appa Nadar Mahal, Theni.';
+  } else {
+    title = 'Alagar & Harsha Wedding Muhurtham';
+    startDate = '20260222T020000Z'; // 7:30 AM IST = 2:00 AM UTC
+    endDate = '20260222T063000Z';   // 12:00 PM IST = 6:30 AM UTC
+    details = 'Wedding Muhurtham of Alagar & Harsha at Durai Appa Nadar Mahal, Theni.';
+  }
 
   const url = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${startDate}/${endDate}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
   window.open(url, '_blank');
