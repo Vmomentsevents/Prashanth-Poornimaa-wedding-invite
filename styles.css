@@ -258,19 +258,9 @@ body {
   z-index: 5;
 }
 
-.scroll-arrow {
-  animation: bounceDown 2s infinite;
-}
-
 .scroll-arrow svg {
   stroke: #FFFFFF;
   filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
-}
-
-@keyframes bounceDown {
-  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-  40% { transform: translateY(8px); }
-  60% { transform: translateY(4px); }
 }
 
 /* ================================================
