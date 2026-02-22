@@ -1,6 +1,5 @@
 /* ============================================
    ALAGAR & HARSHA WEDDING - SOUTH TAMIL JS
-   Gold particles, deepam glow, traditional feel
    ============================================ */
 
 // ---- Countdown Timer ----
@@ -12,10 +11,11 @@ function initCountdown() {
     const diff = weddingDate - now;
 
     if (diff <= 0) {
-      document.getElementById('days').textContent = '00';
-      document.getElementById('hours').textContent = '00';
-      document.getElementById('minutes').textContent = '00';
-      document.getElementById('seconds').textContent = '00';
+      // Wedding has started — show celebration message
+      const timer = document.getElementById('countdown-timer');
+      const celebration = document.getElementById('celebration-message');
+      if (timer) timer.style.display = 'none';
+      if (celebration) celebration.style.display = 'block';
       return;
     }
 
@@ -32,154 +32,6 @@ function initCountdown() {
 
   updateCountdown();
   setInterval(updateCountdown, 1000);
-}
-
-// ---- Hero Canvas Animation (Gold Particles + Deepam Sparkles) ----
-function initHeroCanvas() {
-  const canvas = document.getElementById('hero-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-
-  let width, height;
-  const particles = [];
-  const sparkles = [];
-  const particleCount = 40;
-  const sparkleCount = 15;
-
-  function resize() {
-    width = canvas.width = canvas.offsetWidth;
-    height = canvas.height = canvas.offsetHeight;
-  }
-
-  // --- Floating Gold Particles ---
-  class GoldParticle {
-    constructor() {
-      this.reset();
-    }
-
-    reset() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.size = Math.random() * 2.5 + 0.5;
-      this.speedY = -(Math.random() * 0.4 + 0.1);
-      this.speedX = (Math.random() - 0.5) * 0.3;
-      this.opacity = Math.random() * 0.6 + 0.2;
-      this.glowPhase = Math.random() * Math.PI * 2;
-      this.glowSpeed = Math.random() * 0.02 + 0.01;
-    }
-
-    update() {
-      this.glowPhase += this.glowSpeed;
-      this.opacity = (0.3 + 0.4 * Math.abs(Math.sin(this.glowPhase)));
-      this.x += this.speedX;
-      this.y += this.speedY;
-
-      if (this.y < -10) {
-        this.y = height + 10;
-        this.x = Math.random() * width;
-      }
-      if (this.x < -10) this.x = width + 10;
-      if (this.x > width + 10) this.x = -10;
-    }
-
-    draw() {
-      // Gold glow
-      const gradient = ctx.createRadialGradient(
-        this.x, this.y, 0,
-        this.x, this.y, this.size * 6
-      );
-      gradient.addColorStop(0, `rgba(240, 192, 64, ${this.opacity * 0.4})`);
-      gradient.addColorStop(0.5, `rgba(212, 160, 23, ${this.opacity * 0.15})`);
-      gradient.addColorStop(1, 'rgba(212, 160, 23, 0)');
-
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size * 6, 0, Math.PI * 2);
-      ctx.fillStyle = gradient;
-      ctx.fill();
-
-      // Core
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 230, 150, ${this.opacity})`;
-      ctx.fill();
-    }
-  }
-
-  // --- Deepam Sparkles (brighter, twinkling) ---
-  class Sparkle {
-    constructor() {
-      this.reset();
-    }
-
-    reset() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height * 0.7;
-      this.size = Math.random() * 1.5 + 0.5;
-      this.phase = Math.random() * Math.PI * 2;
-      this.speed = Math.random() * 0.05 + 0.02;
-      this.maxOpacity = Math.random() * 0.8 + 0.2;
-    }
-
-    update() {
-      this.phase += this.speed;
-    }
-
-    draw() {
-      const opacity = this.maxOpacity * Math.abs(Math.sin(this.phase));
-      if (opacity < 0.1) return;
-
-      // Star shape using lines
-      const len = this.size * 3;
-      ctx.strokeStyle = `rgba(255, 240, 180, ${opacity})`;
-      ctx.lineWidth = 0.5;
-      
-      ctx.beginPath();
-      ctx.moveTo(this.x - len, this.y);
-      ctx.lineTo(this.x + len, this.y);
-      ctx.stroke();
-      
-      ctx.beginPath();
-      ctx.moveTo(this.x, this.y - len);
-      ctx.lineTo(this.x, this.y + len);
-      ctx.stroke();
-
-      // Center dot
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size * 0.5, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 250, 220, ${opacity})`;
-      ctx.fill();
-    }
-  }
-
-  function init() {
-    resize();
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new GoldParticle());
-    }
-    for (let i = 0; i < sparkleCount; i++) {
-      sparkles.push(new Sparkle());
-    }
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, width, height);
-
-    particles.forEach(p => {
-      p.update();
-      p.draw();
-    });
-
-    sparkles.forEach(s => {
-      s.update();
-      s.draw();
-    });
-
-    requestAnimationFrame(animate);
-  }
-
-  window.addEventListener('resize', resize);
-  init();
-  animate();
 }
 
 // ---- Scroll Reveal ----
@@ -216,8 +68,22 @@ function submitRSVP(e) {
   e.preventDefault();
   const form = document.getElementById('rsvp-form');
   const success = document.getElementById('rsvp-success');
+  
+  // Gather form data for WhatsApp message
+  const name = document.getElementById('guest-name').value;
+  const guests = document.getElementById('guest-count').value;
+  const message = document.getElementById('guest-message').value;
+  
+  const whatsappText = `Wedding RSVP\nName: ${name}\nGuests: ${guests}${message ? '\nMessage: ' + message : ''}`;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(whatsappText)}`;
+  
   form.style.display = 'none';
   success.style.display = 'block';
+
+  // Open WhatsApp share after a brief delay
+  setTimeout(() => {
+    window.open(whatsappUrl, '_blank');
+  }, 500);
 
   setTimeout(() => {
     form.reset();
@@ -248,6 +114,7 @@ function addToCalendar(e) {
 // ---- Music Toggle (Safari + Chrome compatible) ----
 let musicPlaying = false;
 let audioReady = false;
+let audioContext = null; // Reuse single AudioContext
 
 function toggleMusic() {
   const audio = document.getElementById('bg-music');
@@ -255,11 +122,15 @@ function toggleMusic() {
   const iconOff = document.getElementById('music-icon-off');
   const btn = document.getElementById('music-toggle');
 
-  // Safari fix: unlock AudioContext on first user gesture
-  const AudioContext = window.AudioContext || window.webkitAudioContext;
-  if (AudioContext) {
-    const ctx = new AudioContext();
-    if (ctx.state === 'suspended') ctx.resume();
+  // Safari fix: unlock AudioContext on first user gesture (create once)
+  if (!audioContext) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) {
+      audioContext = new AudioContextClass();
+    }
+  }
+  if (audioContext && audioContext.state === 'suspended') {
+    audioContext.resume();
   }
 
   if (musicPlaying) {
@@ -304,6 +175,5 @@ document.querySelector('.scroll-indicator')?.addEventListener('click', () => {
 // ---- Initialize ----
 document.addEventListener('DOMContentLoaded', () => {
   initCountdown();
-  initHeroCanvas();
   initScrollReveal();
 });
