@@ -4,7 +4,7 @@
 
 // ---- Countdown Timer ----
 function initCountdown() {
-  const weddingDate = new Date('2026-02-22T07:30:00+05:30').getTime();
+  const weddingDate = new Date('2026-03-08T10:30:00+05:30').getTime();
 
   function updateCountdown() {
     const now = new Date().getTime();
@@ -101,21 +101,14 @@ document.getElementById('rsvp-modal').addEventListener('click', function(e) {
 // ---- Add to Calendar ----
 function addToCalendar(e, eventType) {
   e.preventDefault();
-  const location = 'Durai Appa Nadar Mahal, Theni, Tamil Nadu';
+  const location = 'Srinivasa Mahal, Vanjipalayam road, Tiruppur';
 
   let title, startDate, endDate, details;
 
-  if (eventType === 'reception') {
-    title = 'Alagar & Harsha Wedding Reception';
-    startDate = '20260221T133000Z'; // 7:00 PM IST = 1:30 PM UTC
-    endDate = '20260221T163000Z';   // 10:00 PM IST = 4:30 PM UTC
-    details = 'Wedding Reception of Alagar & Harsha at Durai Appa Nadar Mahal, Theni.';
-  } else {
-    title = 'Alagar & Harsha Wedding Muhurtham';
-    startDate = '20260222T020000Z'; // 7:30 AM IST = 2:00 AM UTC
-    endDate = '20260222T063000Z';   // 12:00 PM IST = 6:30 AM UTC
-    details = 'Wedding Muhurtham of Alagar & Harsha at Durai Appa Nadar Mahal, Theni.';
-  }
+  title = 'Prashanth & Poornimaa Wedding Muhurtham';
+  startDate = '20260308T050000Z'; // 10:30 AM IST = 5:00 AM UTC
+  endDate = '20260308T063000Z';   // 12:00 NOON IST = 6:30 AM UTC
+  details = 'Wedding Muhurtham of Prashanth & Poornimaa at Srinivasa Mahal, Tiruppur.';
 
   const url = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${startDate}/${endDate}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
   window.open(url, '_blank');

@@ -135,13 +135,13 @@ body {
   background: var(--cream);
 }
 
-.hero-bg-image {
+.hero-bg-image, .hero-bg-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center bottom;
+  object-position: center center;
   z-index: 1;
 }
 
