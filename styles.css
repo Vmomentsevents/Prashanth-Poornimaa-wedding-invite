@@ -986,7 +986,7 @@ body {
 @media (max-width: 640px) {
   .hero-content { 
     padding: 1.5rem 1rem; 
-    margin-top: -15vh;
+    margin-top: 0;
   }
   
   .hero-date {
@@ -1033,7 +1033,7 @@ body {
 
 @media (max-width: 380px) {
   .hero-content {
-    margin-top: -20vh;
+    margin-top: 0;
   }
   
   .hero-date p {
